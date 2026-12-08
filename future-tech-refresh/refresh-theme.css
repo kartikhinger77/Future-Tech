@@ -1,0 +1,177 @@
+/* FUTURE.TECH refresh — Science Journal / Interactive Museum Edition
+   A calmer editorial shell for the existing lunar + emerging-tech experience.
+   The original science demos keep their own dark, high-contrast canvases. */
+:root {
+  --navy: #f5f7f6;
+  --panel: #ffffff;
+  --violet: #5a61c9;
+  --cyan: #087f82;
+  --pink: #e05b46;
+  --gold: #b7791f;
+  --temperature-color: #b9d9d0;
+  --glow-level: .14;
+  --white: #152f3a;
+  --body: #233e49;
+  --muted: #657983;
+  --line: #dce5e4;
+  --page-width: 1200px;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+  --font-heading: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+}
+html { background: #f5f7f6; scroll-padding-top: 100px; }
+body {
+  color: #233e49 !important;
+  background: #f5f7f6 !important;
+  font-size: 16px;
+  line-height: 1.7;
+}
+body::before, body::after { opacity: .025 !important; }
+.aurora, .cyber-aura, .holo-scanlines { opacity: .08 !important; pointer-events: none; }
+.warp-canvas { opacity: .12; }
+.scroll-progress { height: 3px; background: #e4ebea; }
+.scroll-progress span { background: #087f82; box-shadow: none; }
+.page-loader { background: #f5f7f6; }
+.page-loader strong { color: #152f3a; }
+.page-loader small, .page-loader .loader-kicker { color: #657983; }
+.page-loader i { background: #dce5e4; }
+.page-loader i::after { background: #087f82; }
+h1, h2, h3 { color: #152f3a; }
+h1, h2 { letter-spacing: -.045em; }
+h2 { font-size: clamp(2.2rem, 4vw, 3.45rem); }
+h3 { letter-spacing: -.02em; }
+.eyebrow { color: #58717b; letter-spacing: .12em; }
+.section-intro { color: #617680; }
+.gradient-text { background-image: linear-gradient(100deg, #087f82 10%, #5962c8 72%, #e05b46); }
+.status-dot, .chip-dot { box-shadow: none; }
+.section-index { border-radius: 8px; border-color: #b8d8d0; color: #087f82; }
+
+/* Compact, legible navigation */
+.site-header {
+  border-bottom: 1px solid rgba(25, 57, 67, .1) !important;
+  background: rgba(249, 251, 250, .94) !important;
+  box-shadow: 0 5px 22px rgba(23, 53, 63, .045) !important;
+  backdrop-filter: blur(16px);
+}
+.nav { min-height: 72px; }
+.brand { color: #152f3a !important; font-size: .9rem; letter-spacing: .055em; }
+.brand-mark { color: #087f82 !important; text-shadow: none !important; }
+.brand-dot { color: #e05b46 !important; }
+.nav-link { color: #526a74 !important; font-size: .77rem; }
+.nav-link:hover, .nav-link.active { color: #087f82 !important; }
+.nav-link::after { background: #087f82 !important; }
+.menu-toggle { border-color: #d4e0de !important; color: #183943 !important; background: #fff !important; }
+.menu-toggle span { background: #087f82 !important; }
+.nav-links { border-color: #dce5e4 !important; background: rgba(250, 252, 251, .98) !important; box-shadow: 0 18px 44px rgba(23, 53, 63, .13) !important; }
+.button, .er-btn, .button-primary {
+  border-color: #087f82 !important;
+  border-radius: 9px !important;
+  color: #fff !important;
+  background: #087f82 !important;
+  box-shadow: 0 5px 14px rgba(8, 127, 130, .16) !important;
+}
+.button::after { display: none !important; }
+.button:hover, .er-btn:hover { background: #06696c !important; box-shadow: 0 8px 18px rgba(8, 127, 130, .22) !important; }
+.text-link { color: #087f82 !important; }
+
+/* Landing section: keep the Earthrise cinematic, simplify the overlaid UI. */
+.earthrise-stage { height: 190svh !important; background: #07111c !important; }
+.er-title-wrap { max-width: 1000px; }
+.er-display-title { letter-spacing: .025em !important; }
+.er-kicker, .er-telemetry-strip, .er-hud { text-shadow: 0 2px 12px rgba(0,0,0,.55); }
+.er-btn { min-height: 46px; padding-inline: 18px; font-size: .82rem; }
+.trajectory-section { height: 185svh !important; background: #0a1721 !important; border-bottom-color: rgba(255,255,255,.12) !important; }
+.reel-section { height: 170svh !important; background: #101c25 !important; border-bottom-color: rgba(255,255,255,.12) !important; }
+.earthrise-stage h1, .trajectory-section h1, .trajectory-section h2,
+.trajectory-section h3, .reel-section h1, .reel-section h2, .reel-section h3 { color: #f5f8f7 !important; }
+
+/* Editorial rhythm: chapters, dividers, cards and topic panels */
+.topic-section, .neural-tech-section, .boarding-section, .base-diorama-section,
+.dust-shield-section, .agentic-section, .code-bot-section, .swarm-section,
+.rover-game-section, .qubit-lab-section, .cipher-lab-section, .holo-draw-section,
+.laser-comms-section, .power-beam-section, .energy-grid-section,
+.cyber-lab-section, .spot-ai-section, .tech-quiz-section, .mission-deck-section,
+.passport-section, .idea-lab-section, .path-finder-section {
+  border-color: #e2e9e8 !important;
+}
+.topic-section { gap: clamp(32px, 5vw, 72px); padding-block: clamp(62px, 8vw, 92px); }
+.topic-section:nth-of-type(even) { background: rgba(231, 239, 236, .34); }
+.section-heading { margin-bottom: 42px; }
+.section-heading .eyebrow { justify-content: center; }
+.section-divider span { background: linear-gradient(90deg, transparent, #cbdad7, transparent) !important; }
+.section-divider i { border-color: #f5f7f6 !important; background: #087f82 !important; box-shadow: 0 0 0 1px #b8d8d0 !important; }
+.mini-card, .fact-card, .timeline-card, .mission-card, .stat-chip, .fact-note,
+.feature-card, .topic-card, .info-card, .passport-card {
+  border-color: #dce5e4 !important;
+  border-radius: 15px !important;
+  color: #233e49;
+  background: #fff !important;
+  box-shadow: 0 8px 24px rgba(23, 53, 63, .055) !important;
+}
+.mini-card h3, .fact-card h3, .timeline-card h3, .mission-card h3 { color: #173742 !important; }
+.mini-card p, .fact-card p, .timeline-card p, .mission-card > p { color: #657983 !important; }
+.mini-card:hover, .fact-card:hover, .mission-card:hover { border-color: #8dc2b7 !important; box-shadow: 0 14px 30px rgba(23, 53, 63, .1) !important; }
+.fact-source, .timeline-year { color: #087f82 !important; }
+.fact-card::before { background: #087f82 !important; }
+.stat-chip { border-radius: 999px !important; }
+.art-panel, .quiz-card, .idea-builder, .idea-result, .path-finder-app, .closing-card {
+  border-color: #213d49 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 18px 40px rgba(18, 44, 55, .14) !important;
+}
+.art-panel { background: radial-gradient(ellipse at 68% 20%, rgba(8,127,130,.38), transparent 48%), linear-gradient(145deg, #183b48, #112630) !important; }
+.timeline-section { background: #edf2f0 !important; border-color: #dce5e4 !important; }
+.timeline-section h2 { color: #152f3a !important; }
+.timeline::before { background: linear-gradient(#087f82, #5a61c9, #e05b46) !important; }
+.timeline-dot { border-color: #edf2f0 !important; box-shadow: 0 0 0 1px #087f82 !important; }
+.quiz-card, .idea-builder, .idea-result, .path-finder-app { background: linear-gradient(145deg, #183b48, #112630) !important; }
+.closing-card { background: linear-gradient(120deg, #153c47, #26395a) !important; }
+.site-footer { border-top-color: #dce5e4 !important; background: #edf2f0 !important; }
+.site-footer::before { opacity: .08 !important; }
+
+/* Interactive labs stay visibly distinct, with stronger contrast and calmer accents. */
+.arcade-tab.is-active, .arcade-tab:hover { border-color: #087f82 !important; }
+.arcade-tab.is-active { color: #fff !important; background: #087f82 !important; box-shadow: none !important; }
+.arcade-canvas-wrap { border-color: rgba(104, 192, 177, .42) !important; }
+.arcade-status-line { border-left-color: #e05b46 !important; }
+.mem-front { border-color: rgba(104, 192, 177, .5) !important; background: linear-gradient(145deg, #183b48, #112630) !important; color: #a3e0d4 !important; }
+.mem-back { border-color: #72c7b5 !important; background: #1a4b50 !important; }
+.bin-box, .binary-blitz-stage { border-color: rgba(104, 192, 177, .35) !important; }
+.bin-box strong, .arcade-hud strong { color: #8bd9c9 !important; }
+:focus-visible { outline: 3px solid #e05b46 !important; outline-offset: 3px; }
+
+/* Respect reduced motion and keep the refreshed layout comfortable on phones. */
+@media (max-width: 760px) {
+  .earthrise-stage { height: 150svh !important; }
+  .trajectory-section { height: 155svh !important; }
+  .reel-section { height: 145svh !important; }
+  .topic-section { padding-block: 58px; }
+  .nav { min-height: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Dark toggle remains useful; it switches the reading surface, not the controls. */
+html[data-theme="dark"] { color-scheme: dark; background: #111a20 !important; }
+html[data-theme="dark"] body { color: #e6eeec !important; background: #111a20 !important; --white: #edf4f2; --body: #d9e5e2; --muted: #a5b8b4; --navy: #111a20; --panel: #1b292e; }
+html[data-theme="dark"] h1, html[data-theme="dark"] h2, html[data-theme="dark"] h3 { color: #edf4f2 !important; }
+html[data-theme="dark"] .site-header { background: rgba(17, 26, 32, .94) !important; border-bottom-color: rgba(220,239,235,.1) !important; }
+html[data-theme="dark"] .brand { color: #edf4f2 !important; }
+html[data-theme="dark"] .nav-link { color: #b7c7c4 !important; }
+html[data-theme="dark"] .nav-link:hover, html[data-theme="dark"] .nav-link.active { color: #8bd9c9 !important; }
+html[data-theme="dark"] .topic-section:nth-of-type(even), html[data-theme="dark"] .timeline-section, html[data-theme="dark"] .site-footer { background: #172329 !important; }
+html[data-theme="dark"] .topic-section, html[data-theme="dark"] .timeline-section { border-color: #2a3b40 !important; }
+html[data-theme="dark"] .section-intro, html[data-theme="dark"] .mini-card p,
+html[data-theme="dark"] .fact-card p, html[data-theme="dark"] .timeline-card p { color: #a5b8b4 !important; }
+html[data-theme="dark"] .mini-card, html[data-theme="dark"] .fact-card,
+html[data-theme="dark"] .timeline-card, html[data-theme="dark"] .mission-card,
+html[data-theme="dark"] .stat-chip, html[data-theme="dark"] .fact-note { border-color: #2b3d42 !important; background: #1c2a30 !important; }
+html[data-theme="dark"] .mini-card h3, html[data-theme="dark"] .fact-card h3,
+html[data-theme="dark"] .timeline-card h3, html[data-theme="dark"] .mission-card h3 { color: #e7f0ed !important; }
+html[data-theme="dark"] .page-loader { background: #111a20; }
+html[data-theme="dark"] .page-loader strong { color: #edf4f2; }
+@media (max-width: 1200px) {
+  html[data-theme="dark"] .nav-links { background: rgba(20, 31, 37, .98) !important; border-color: #304249 !important; }
+  html[data-theme="dark"] .nav-links .nav-link { color: #b7c7c4 !important; }
+  html[data-theme="dark"] .menu-toggle { color: #e7f0ed !important; background: #1c2a30 !important; border-color: #304249 !important; }
+}
